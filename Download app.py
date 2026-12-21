@@ -8,7 +8,7 @@ st.caption("Delivered orders only • Times in IST • Night 00:00-03:59 • Sin
 
 @st.cache_data
 def load_data():
-    data = pd.read_csv("zippto_orders_with_margin.csv", parse_dates=["created_at_ist"])
+    data = pd.read_csv("zippto_orders_with_margin.csv.gz",compression="gzip",parse_dates=["created_at_ist"])
     assignments = pd.read_csv("experiment_assignment.csv", usecols=["customer_id", "experiment_group"])
     if "experiment_group" not in data.columns:
         data = data.merge(assignments, on="customer_id", how="left", validate="many_to_one")
